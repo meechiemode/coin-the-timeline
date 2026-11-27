@@ -1,6 +1,6 @@
-# Timeline Coins
+# Coin the Timeline
 
-A Chrome extension for X (x.com and twitter.com). The headline is **tweet-to-coin matching**: for each post, it looks for a Solana coin that might belong to that post even when the post has no ticker and no contract address.
+Coin the Timeline is a Chrome extension for X (x.com and twitter.com). The headline is **tweet-to-coin matching**: for each post, it looks for a Solana coin that might belong to that post even when the post has no ticker and no contract address.
 
 It also spots words you choose, keeps a timeline narrative, watches for new pairs that match those words, and can open a pump.fun create draft from a tweet. It never buys, never signs, and never connects a wallet.
 

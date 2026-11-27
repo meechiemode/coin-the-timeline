@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Timeline Coins",
+  "name": "Coin the Timeline",
+  "short_name": "Coin the Timeline",
   "version": "0.1.0",
   "description": "Find possible Solana coins behind tweets on X, even with no ticker or contract address.",
   "minimum_chrome_version": "120",
@@ -19,7 +20,7 @@
     "service_worker": "assets/background.js"
   },
   "action": {
-    "default_title": "Timeline Coins",
+    "default_title": "Coin the Timeline",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -28,7 +28,7 @@ document.querySelector("#export")?.addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = "timeline-coins-keywords.json";
+  anchor.download = "coin-the-timeline-keywords.json";
   anchor.click();
   URL.revokeObjectURL(url);
 });
