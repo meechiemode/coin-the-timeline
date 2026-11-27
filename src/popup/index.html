@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Timeline Coins</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body class="w-[400px] h-[560px] overflow-hidden bg-ink text-mist">
+    <div class="flex h-full flex-col">
+      <header class="flex items-start justify-between border-b border-line px-3 py-3">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-lime">Timeline Coins</p>
+          <h1 class="text-base font-semibold leading-tight">Possible coins behind tweets</h1>
+          <p id="stats" class="text-xs text-mute">Waiting for the timeline.</p>
+        </div>
+        <button id="options" type="button" class="rounded-full border border-line px-3 py-1 text-xs text-mute hover:text-mist">Settings</button>
+      </header>
+      <nav class="grid grid-cols-4 gap-1 px-2 pt-2" aria-label="Popup sections">
+        <button type="button" data-tab="coins" class="tab rounded-lg bg-panel px-2 py-1.5 text-xs font-semibold">Coins</button>
+        <button type="button" data-tab="narrative" class="tab rounded-lg px-2 py-1.5 text-xs text-mute">Narrative</button>
+        <button type="button" data-tab="keywords" class="tab rounded-lg px-2 py-1.5 text-xs text-mute">Keywords</button>
+        <button type="button" data-tab="lookup" class="tab rounded-lg px-2 py-1.5 text-xs text-mute">Lookup</button>
+      </nav>
+      <main class="min-h-0 flex-1 overflow-y-auto px-3 py-3">
+        <section id="panel-coins" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">From tweets in view</h2>
+            <button id="refresh" type="button" class="text-xs text-lime">Refresh pairs</button>
+          </div>
+          <p id="data-status" class="text-xs text-mute"></p>
+          <div id="coin-log" class="space-y-2"></div>
+          <div>
+            <h2 class="mb-2 text-sm font-semibold">New pairs matching your timeline</h2>
+            <div id="new-pairs" class="space-y-2"></div>
+          </div>
+        </section>
+        <section id="panel-narrative" class="hidden space-y-3">
+          <div class="flex gap-1" id="windows">
+            <button type="button" data-hours="1" class="window rounded-full border border-line px-3 py-1 text-xs">1h</button>
+            <button type="button" data-hours="6" class="window rounded-full border border-line px-3 py-1 text-xs">6h</button>
+            <button type="button" data-hours="24" class="window rounded-full border border-line px-3 py-1 text-xs">24h</button>
+          </div>
+          <div id="narrative" class="space-y-3"></div>
+        </section>
+        <section id="panel-keywords" class="hidden space-y-3">
+          <form id="keyword-form" class="flex gap-2">
+            <label class="sr-only" for="keyword-input">Keyword</label>
+            <input id="keyword-input" class="min-w-0 flex-1 rounded-lg border border-line bg-panel px-2 py-1.5 text-sm outline-none focus:border-lime" placeholder="Word, phrase, or regex" />
+            <button class="rounded-lg bg-lime px-3 text-sm font-semibold text-ink" type="submit">Add</button>
+          </form>
+          <label class="flex items-center gap-2 text-xs text-mute"><input id="keyword-regex" type="checkbox" /> Treat as regex</label>
+          <p id="keyword-error" class="text-xs text-down"></p>
+          <div id="keyword-list" class="space-y-1"></div>
+          <h2 class="text-sm font-semibold">Recent hits</h2>
+          <div id="keyword-log" class="space-y-2"></div>
+        </section>
+        <section id="panel-lookup" class="hidden space-y-3">
+          <form id="lookup-form" class="flex gap-2">
+            <label class="sr-only" for="lookup-input">Contract address</label>
+            <input id="lookup-input" class="min-w-0 flex-1 rounded-lg border border-line bg-panel px-2 py-1.5 font-mono text-xs outline-none focus:border-lime" placeholder="Paste a Solana mint" />
+            <button class="rounded-lg bg-lime px-3 text-sm font-semibold text-ink" type="submit">Look up</button>
+          </form>
+          <div id="lookup-result" class="text-sm text-mute">Market data comes from DexScreener. On-chain signals use your RPC.</div>
+        </section>
+      </main>
+      <footer class="border-t border-line px-3 py-2 text-[11px] leading-snug text-mute">
+        Not financial advice. Possible matches are not endorsements. You review and press create on pump.fun yourself.
+      </footer>
+    </div>
+    <script src="assets/popup.js" defer></script>
+  </body>
+</html>

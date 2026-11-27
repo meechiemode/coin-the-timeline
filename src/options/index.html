@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Timeline Coins settings</title>
+    <link rel="stylesheet" href="assets/ui.css" />
+  </head>
+  <body class="min-h-screen bg-ink text-mist">
+    <main class="mx-auto max-w-2xl px-4 py-8">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-lime">Timeline Coins</p>
+      <h1 class="mt-1 text-2xl font-semibold">Settings</h1>
+      <p class="mt-2 text-sm text-mute">Nothing here connects a wallet, asks for a key, or sends your timeline to a server I run. Market lookups go to public DexScreener, a best-effort pump.fun feed, and the RPC you choose.</p>
+
+      <form id="settings" class="mt-6 space-y-6">
+        <fieldset class="space-y-3 rounded-2xl border border-line bg-panel p-4">
+          <legend class="px-1 text-sm font-semibold">Tweet to coin</legend>
+          <label class="flex items-center gap-2 text-sm"><input name="coinMatchEnabled" type="checkbox" /> Show a possible-coins chip on tweets</label>
+          <label class="block text-sm">Minimum score
+            <input name="minConfidence" type="number" min="0" max="90" class="mt-1 w-24 rounded-lg border border-line bg-ink px-2 py-1" />
+            <span class="mt-1 block text-xs text-mute">0–90. Default 40. Higher hides weaker name and symbol matches.</span>
+          </label>
+          <label class="flex items-center gap-2 text-sm"><input name="launchButtonEnabled" type="checkbox" /> Show “Launch coin” on each tweet</label>
+          <p class="text-xs text-mute">The button only opens pump.fun/create and fills a draft. You are responsible for the rights to names and images you use. You press Create yourself.</p>
+        </fieldset>
+
+        <fieldset class="space-y-3 rounded-2xl border border-line bg-panel p-4">
+          <legend class="px-1 text-sm font-semibold">Keyword spotter</legend>
+          <label class="flex items-center gap-2 text-sm"><input name="highlightEnabled" type="checkbox" /> Color matching words in posts</label>
+          <label class="flex items-center gap-2 text-sm"><input name="caseSensitive" type="checkbox" /> Case sensitive</label>
+          <label class="flex items-center gap-2 text-sm"><input name="wholeWord" type="checkbox" /> Whole word (plain phrases; regex is used as written)</label>
+          <label class="flex items-center gap-2 text-sm"><input name="notifications" type="checkbox" /> Desktop notification when a new post matches</label>
+          <label class="block text-sm">Posts that do not match
+            <select name="filterMode" class="mt-1 block rounded-lg border border-line bg-ink px-2 py-1">
+              <option value="off">Leave them alone</option>
+              <option value="dim">Dim them</option>
+              <option value="hide">Hide them</option>
+            </select>
+            <span class="mt-1 block text-xs text-mute">Hide can make X’s timeline jump as posts load. Dim is calmer.</span>
+          </label>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="export" type="button" class="rounded-full border border-line px-3 py-1 text-xs">Export keywords JSON</button>
+            <label class="rounded-full border border-line px-3 py-1 text-xs">Import and replace
+              <input id="import" type="file" accept="application/json" class="sr-only" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="space-y-3 rounded-2xl border border-line bg-panel p-4">
+          <legend class="px-1 text-sm font-semibold">Addresses and cashtags</legend>
+          <label class="flex items-center gap-2 text-sm"><input name="caHoverEnabled" type="checkbox" /> Underline Solana addresses and show a hover card</label>
+          <label class="flex items-center gap-2 text-sm"><input name="cashtagEnabled" type="checkbox" /> Underline $cashtags and look them up on hover</label>
+          <label class="block text-sm">Solana RPC
+            <input name="rpcUrl" type="url" class="mt-1 w-full rounded-lg border border-line bg-ink px-2 py-1 font-mono text-xs" />
+            <span class="mt-1 block text-xs text-mute">Default is the public mainnet endpoint. A custom https RPC needs a host permission. If it rate-limits, the card says so and still shows market data.</span>
+          </label>
+        </fieldset>
+
+        <fieldset class="space-y-3 rounded-2xl border border-line bg-panel p-4">
+          <legend class="px-1 text-sm font-semibold">Terminals</legend>
+          <p class="text-xs text-mute">Axiom is the default. Terminal means Terminal by Padre (trade.padre.gg). Both can be shown at once. These are links only — there is no Axiom or Padre data feed.</p>
+          <label class="block text-sm">Default link
+            <select name="defaultTerminal" class="mt-1 block rounded-lg border border-line bg-ink px-2 py-1">
+              <option value="axiom">Axiom</option>
+              <option value="padre">Terminal (Padre)</option>
+              <option value="dexscreener">DexScreener</option>
+              <option value="pumpfun">pump.fun</option>
+              <option value="photon">Photon</option>
+              <option value="bullx">BullX</option>
+            </select>
+          </label>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <label class="flex items-center gap-2"><input name="btn-axiom" type="checkbox" /> Axiom</label>
+            <label class="flex items-center gap-2"><input name="btn-padre" type="checkbox" /> Terminal</label>
+            <label class="flex items-center gap-2"><input name="btn-dexscreener" type="checkbox" /> DexScreener</label>
+            <label class="flex items-center gap-2"><input name="btn-pumpfun" type="checkbox" /> pump.fun when it applies</label>
+            <label class="flex items-center gap-2"><input name="btn-photon" type="checkbox" /> Photon</label>
+            <label class="flex items-center gap-2"><input name="btn-bullx" type="checkbox" /> BullX</label>
+          </div>
+          <p class="text-xs text-mute">Solscan and Birdeye stay on the card as explorers. BullX trading was reported paused in 2026; the button is still only a link.</p>
+        </fieldset>
+
+        <fieldset class="space-y-3 rounded-2xl border border-line bg-panel p-4">
+          <legend class="px-1 text-sm font-semibold">Timeline narrative and new pairs</legend>
+          <label class="block text-sm">Narrative window
+            <select name="narrativeWindowHours" class="mt-1 block rounded-lg border border-line bg-ink px-2 py-1">
+              <option value="1">1 hour</option>
+              <option value="6">6 hours</option>
+              <option value="24">24 hours</option>
+            </select>
+          </label>
+          <label class="block text-sm">Background poll
+            <input name="pollIntervalSec" type="number" min="60" max="600" class="mt-1 w-28 rounded-lg border border-line bg-ink px-2 py-1" />
+            <span class="mt-1 block text-xs text-mute">Seconds, 60–600. Chrome usually wakes the extension about once a minute at the fastest.</span>
+          </label>
+        </fieldset>
+
+        <div class="flex items-center gap-3">
+          <button class="rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink" type="submit">Save settings</button>
+          <p id="status" class="text-sm text-mute" role="status"></p>
+        </div>
+      </form>
+    </main>
+    <script src="assets/options.js" defer></script>
+  </body>
+</html>
